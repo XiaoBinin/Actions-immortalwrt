@@ -49,5 +49,25 @@ CONFIG_PACKAGE_luci-app-nlbwmon=y
 
 # 内核模块调整
 CONFIG_PACKAGE_kmod-usb-net-rndis=y
+CONFIG_PACKAGE_kmod-usb-storage=y
+
+# ---- 无线驱动（显式指定）----
+# hc5962 / hilink_hlk-7621a-evb / mi-router-3g / mi-router-4：MT7603E(2.4G) + MT7612E(5G)
+CONFIG_PACKAGE_kmod-mt7603=y
+CONFIG_PACKAGE_kmod-mt76x2=y
+
+# gl-mt1300 / mi-router-3-pro / mi-router-ac2100：MT7615
+CONFIG_PACKAGE_kmod-mt7615-firmware=y
+
+# ax53u / ax54 / h3c tx180x / haier_har-20s2u1 / jcg_q20 / cr660x：MT7915
+CONFIG_PACKAGE_kmod-mt7915-firmware=y
+
+# ---- 关闭与 mt7621 无关、之前被 filogic 默认 profile 带进 rootfs 的包 ----
+# CONFIG_PACKAGE_mt7981-wo-firmware is not set
+# CONFIG_PACKAGE_kmod-phy-airoha-en8811h is not set
+# CONFIG_PACKAGE_airoha-en8811h-firmware is not set
+# CONFIG_PACKAGE_kmod-rtc-pcf8563 is not set
+# CONFIG_PACKAGE_bridger is not set
+
 # 组件调整
 CONFIG_PACKAGE_htop=y
